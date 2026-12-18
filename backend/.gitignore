@@ -1,10 +1,7 @@
-
-node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
 .env
 .env.*
 !.env.example
-dist/
-coverage/
-npm-debug.log*
-
-/generated/prisma
