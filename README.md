@@ -82,3 +82,9 @@ Covers status rules, the 2-order limit, auto-cancel and rider movement. Runs in 
 - Seeded `placed` orders will auto-cancel 2 minutes after the server starts (that's the rule working). Create new ones to demo accept / auto-assign.
 - Deploying: set `DATABASE_URL` and `JWT_SECRET` on the backend host, and `VITE_API_URL=https://<backend-url>/api` when building the frontend.
 - Socket.IO is not used; polling is enough for this size.
+
+## 🎥 Project Demo
+
+Watch the demonstration of BERAM Dispatch:
+
+[▶ Watch Demo Video](https://drive.google.com/file/d/1-57yf7CZGaZUBMHSWBiCvI-dwvKgkclD/view?usp=sharing)
