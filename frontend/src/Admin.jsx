@@ -86,9 +86,11 @@ export default function Admin() {
           <div className="card tile"><b>{riders ? riders.filter((r) => r.orders.length).length : 0}/{riders?.length || 0}</b><span>Riders busy</span></div>
         </div>
       )}
+      <div className="sec"><h3>New order</h3></div>
       {stores && <CreateOrder stores={stores} onDone={reloadOrders} />}
       {error && <p className="error">{error}</p>}
 
+      <div className="sec"><h3>Live riders</h3><span>updates every second</span></div>
       <div className="split">
         <div className="mapwrap">
         <div className="legend"><span><i style={{ background: "#2563eb" }} />Busy</span><span><i style={{ background: "#16a34a" }} />Free</span><span><i style={{ background: "var(--accent)", borderRadius: 2 }} />Store</span></div>
@@ -133,6 +135,7 @@ export default function Admin() {
         </div>
       </div>
 
+      <div className="sec"><h3>Orders by status</h3><span>updates every 2 seconds</span></div>
       <div className="board">
         {COLUMNS.map((s) => {
           const list = orders?.filter((o) => o.status === s) || [];
