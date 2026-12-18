@@ -1,4 +1,5 @@
 import { usePoll } from "./api";
+import { Stepper, Tag } from "./ui.jsx";
 
 export default function Rider() {
   const [orders] = usePoll("/orders");
@@ -8,19 +9,20 @@ export default function Rider() {
 
   const row = (o) => (
     <div className="card order" key={o.id}>
-      <b>#{o.id}</b> <span className={"tag " + o.status}>{o.status.replace("_", " ")}</span>
+      <div className="top"><b>#{o.id}</b> <span>₹{o.amount}</span></div>
+      <Tag status={o.status} />
       <div>Pickup: {o.store.name}</div>
-      <div>Deliver to: {o.customer_name}</div>
-      <div>₹{o.amount}</div>
+      <div className="sub">Deliver to: {o.customer_name}</div>
+      <Stepper status={o.status} />
     </div>
   );
 
   return (
-    <main className="pad">
+    <main className="pad rider">
       <h3>My active orders ({active.length}/2)</h3>
-      {active.length ? active.map(row) : <p>No orders right now. New ones are assigned automatically.</p>}
+      <div className="stats">{active.length ? active.map(row) : <p className="side empty">No orders right now. New ones are assigned automatically.</p>}</div>
       <h3>Recently delivered</h3>
-      {past.map(row)}
+      <div className="stats">{past.map(row)}</div>
     </main>
   );
 }
